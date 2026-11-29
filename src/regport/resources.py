@@ -4,7 +4,7 @@ Live recorders and other projects share this PC. Before a heavy parallel stage s
 physical memory must be at least ``REGPORT_MIN_FREE_GB`` (default 30 GB); otherwise the stage
 waits, checking every minute, and gives up with an error after ``REGPORT_MEMORY_WAIT_MIN``
 minutes (default 30). Worker counts come from ``REGPORT_N_JOBS``; the owner's rule is at most 4
-while another session runs heavy jobs.
+while other heavy jobs run on the same PC.
 """
 
 from __future__ import annotations

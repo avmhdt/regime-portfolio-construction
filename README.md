@@ -229,7 +229,7 @@ uv run pytest tests/unit/test_no_lookahead.py -v
 - [x] ERC portfolios have equal risk contributions within 1e-6, and constraints always hold. (AC-W-02: property tests and a check at every rebalance; [constraint audit](reports/tables/constraint_audit.csv))
 - [x] The ex-ante vs ex-post volatility bias statistic is close to 1 for your chosen estimator. (AC-W-03, [reports/cov_eval.md](reports/cov_eval.md))
 
-### Impresses hirers
+### Depth
 
 - [x] An out-of-sample comparison against 1/N with a proper Sharpe-difference test (Ledoit and Wolf 2008), reported honestly even if 1/N wins. (AC-H-01: [reports/oos_vs_1n.md](reports/oos_vs_1n.md))
 - [x] An ablation showing what the regime layer adds over the optimizer alone, net of turnover. (AC-H-02: [reports/ablation.md](reports/ablation.md))
