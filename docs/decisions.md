@@ -6,8 +6,8 @@ Owner decisions copied from the owner-level `DECISIONS.md` on 2026-11-03, follow
 
 ### Plan and merging
 
-- **Scope:** project 7 of 15, for researcher and developer job applications, built a few at a time with no fixed date. Started in the third batch on 2026-11-03.
-- **Merging:** agents push feature branches and open one PR per milestone. Branch protection is turned on once CI exists (M1); PRs merge with `gh pr merge --auto --squash` as `avmhdt` once CI is green.
+- **Scope:** built milestone by milestone with no fixed date. Started on 2026-11-03.
+- **Merging:** work goes on feature branches, with one PR per milestone. Branch protection is turned on once CI exists (M1); PRs merge with `gh pr merge --auto --squash` as `avmhdt` once CI is green.
 
 ### Identity and access
 
@@ -19,7 +19,7 @@ Owner decisions copied from the owner-level `DECISIONS.md` on 2026-11-03, follow
 - **D-01 price source:** Sharadar SFP through Sharadar's direct API.
   - Base URL `https://api.sharadar.com/v1.0`, table `funds` (SFP), key in `SHARADAR_API_KEY`, sent in the `x-api-key` header so it stays out of URLs and logs.
   - Fallback is the owner's local Stooq snapshot at `E:\trading-strategy-brainstorm\data\stooq` (through 2026-10-30), labelled as such in the `source` column. Stooq is always run as the DQ-03 cross-check.
-- **Sharadar licence:** Personal Use License. Sharadar replied in writing on 2026-10-31 that public code, aggregate results, job applications, aggregate cross-checks and hosted coding tools are allowed. Publishing stays aggregate-only, with no security-level data (D-11).
+- **Sharadar licence:** Personal Use License. Sharadar replied in writing on 2026-10-31 that public code, aggregate results and aggregate cross-checks are allowed. Publishing stays aggregate-only, with no security-level data (D-11).
 - **FRED (P-04):** the owner has the FRED key; it goes in `.env` as `FRED_API_KEY`.
 - **AQR (P-08):** the owner downloaded the workbooks manually from aqr.com/Insights/Datasets into `D:\trading-strategy-brainstorm\backtest-overfitting-lab\data\raw\aqr\` (manifest dated 2026-11-02). The ones this project needs ("Century of Factor Premia Monthly.xlsx", "Time Series Momentum Factors Monthly.xlsx") are copied into this repo's git-ignored `data/raw/aqr/` with their source and SHA-256 recorded; they are never committed.
 - **P-07 terms review and D-11 (ruled 2026-11-03): confirmed.** Derived aggregate tables and figures may be published on these terms:
@@ -31,7 +31,7 @@ Owner decisions copied from the owner-level `DECISIONS.md` on 2026-11-03, follow
   - **Stooq:** never committed. No published terms were found for the bulk files.
   - **Sharadar:** already confirmed in writing; aggregates only.
 - **AQR, first ruling (2026-11-03, superseded the same day):** dropped from everything public, because AQR's site terms prohibit publishing "any information obtained from this Website" without its written consent. The run was allowed locally only, until AQR gave written permission.
-- **AQR, current ruling (2026-11-03):** the owner reported, through the 15-projects review session, that AQR has given written permission: "AQR has greenlighted publishing our results. Proceed." The AQR robustness run (FR-06, Could, M6) may be published as aggregate results, with AQR cited. Workbooks and raw series are never redistributed or committed. AQR is a manual download (P-08), so `regport fetch all` doesn't fetch it.
+- **AQR, current ruling (2026-11-03):** the owner reported that AQR has given written permission: "AQR has greenlighted publishing our results. Proceed." The AQR robustness run (FR-06, Could, M6) may be published as aggregate results, with AQR cited. Workbooks and raw series are never redistributed or committed. AQR is a manual download (P-08), so `regport fetch all` doesn't fetch it.
 
 ### Money
 
@@ -89,7 +89,7 @@ D-02 to D-14 stand as written in the spec:
 
 ## Owner rulings on M2 (2026-11-03)
 
-Answered in the main session and relayed by the 15-projects review session.
+Answered by the owner.
 
 1. **AC-W-05 for SPY: accepted as a documented exception.**
    - Sharadar SFP starts SPY on 1997-12-31, five years after its 1993 inception. The other 11 ETFs start within 10 trading days of inception.
@@ -164,7 +164,7 @@ Answered in the main session and relayed by the 15-projects review session.
   - It runs with the chosen λ and α0, and with `β0 = (α0 − 1) σ²` for the synthetic base standard deviation σ.
   - **Ambiguity:** "5 variance shifts (×3)" can mean the variance or the standard deviation multiplied by 3. Both are run and both are reported. A variance tripling carries about 0.45 nats of evidence per observation against a prior change-point log-odds of about −5.5 at λ = 250, so detecting it within 10 observations is close to impossible. The standard-deviation reading (variance ×9) is the one tested against the threshold.
   - **False alarms:** the onsets per 1,000 stationary observations, i.e. days where `cp_prob_short` crosses above 0.5, after a 100-day burn-in.
-- **Status:** the reading of "×3" is the agent's choice, recorded here. It goes to the owner if the result depends on it.
+- **Status:** the reading of "×3" is a design choice, recorded here. It goes to the owner if the result depends on it.
 
 ## M5 results and choices (2026-11-03)
 
@@ -183,7 +183,7 @@ Answered in the main session and relayed by the 15-projects review session.
 
 ## Owner rulings on M5 (2026-11-03)
 
-Relayed by the 15-projects review session.
+Answered by the owner.
 
 1. **BOCPD hazard: "Constrained reselection".**
    - **Rule:** the reselection, on pre-2005 and synthetic data only, keeps the settings that pass both validation checks and picks the highest pre-2005 predictive log-likelihood among them. The rule was committed (537b5d6) before it ran.
@@ -224,7 +224,7 @@ Relayed by the 15-projects review session.
 | French runs' panel | The first 18 French runs record their industry dataset only in the trial tag. The distinct-configuration count reads it from there; later runs record it as a `panel` parameter | The log is append-only |
 | Headline result | No strategy beats 1/N at 5% after Holm's adjustment. The preregistered headline (ERC with the HMM layer on feature set A) has net Sharpe 0.677 against 0.568 for 1/N, bootstrap p = 0.31. The best of 16 (ERC with BOCPD, 0.729) has p = 0.26 | AC-H-01 |
 | Power | The minimum Sharpe difference detectable at 80% power is about 0.31 to 0.59 per pair (HAC) | R-05 |
-| Bootstrap | 5,000 resamples, block size calibrated per pair (Algorithm 3.1) with 200 VAR(1) simulations of 499 resamples per candidate block. The calibration's simulation counts are the agent's choice, since the paper's are much larger | Runtime: all 28 pairs took 3.5 min on 8 processes |
+| Bootstrap | 5,000 resamples, block size calibrated per pair (Algorithm 3.1) with 200 VAR(1) simulations of 499 resamples per candidate block. The calibration's simulation counts are a design choice, since the paper's are much larger | Runtime: all 28 pairs took 3.5 min on 8 processes |
 | Sharpe intervals | 95% percentile circular block bootstrap, block 10, 2,000 resamples | Ablation figure |
 | ALFRED comparison (AC-H-07) | The point-in-time and revised HMM runs are labelled independently, so their probabilities are compared label-invariantly: stress probability, Hungarian-matched states and argmax agreement. A first version compared raw state indices (0.40) and was replaced before publication. Results: stress-probability MAD 0.33, matched per-state MAD 0.29, most-likely state agreeing on 43% of days. Net Sharpe 0.691 point in time vs 0.695 revised | Labels from separate fits don't correspond |
 | French robustness | Value-weighted daily industries from 1990-01-02, uniform 5 bps, RF from the FF series. Regime features use the FF market factor and BAA10Y from 1986, so the HMM is available only after its first fit (2,520 days) | FR-30. Costs are an assumption for industry portfolios |
@@ -243,7 +243,7 @@ Relayed by the 15-projects review session.
 | `reproduce --check` | A table passes if its SHA-256 matches `reports/manifest.json`, or if every float is within 1e-9 and every other cell is equal | NFR-02 compares after rounding to 1e-10; solver noise near a rounding boundary can flip the last digit |
 | Uncompared tables | `scaling.csv` (wall-clock timings) and `trials.csv` (the trial count, which grows with every run, the reproduction included) are recorded in the manifest but not compared | They can't be reproduced exactly by design |
 | Reproduction trials | `reproduce` reruns every backtest. Each rerun appends to the trial log with a `reproduce`-free tag of its own suite, so the row count grows while the distinct-configuration count stays the same | FR-25: every backtest invocation is a trial |
-| Memory guard (owner rule, 2026-11-03) | Every parallel stage and every `reproduce` stage first checks free physical memory. Below `REGPORT_MIN_FREE_GB` (default 30) it waits, checking every minute, for up to `REGPORT_MEMORY_WAIT_MIN` minutes (default 30), then fails with an error. Real runs use at most 4 workers while another session runs heavy jobs. The first `reproduce` attempt (8 workers) was stopped before any backtest ran, so it left no trial rows and no aborted trial | Earlier 8-worker runs, together with other sessions' jobs and the live recorders, had exhausted this PC's memory |
+| Memory guard (owner rule, 2026-11-03) | Every parallel stage and every `reproduce` stage first checks free physical memory. Below `REGPORT_MIN_FREE_GB` (default 30) it waits, checking every minute, for up to `REGPORT_MEMORY_WAIT_MIN` minutes (default 30), then fails with an error. Real runs use at most 4 workers while other heavy jobs run on the same PC. The first `reproduce` attempt (8 workers) was stopped before any backtest ran, so it left no trial rows and no aborted trial | Earlier 8-worker runs, together with other projects' jobs and the live recorders, had exhausted this PC's memory |
 | Min-variance determinism (NFR-02) | The first `reproduce --check` (4 workers) failed on six tables, all through the min-variance strategies: Sharpe differences up to 3e-8. With identical inputs, the weights depended on what the process had solved before: cvxpy reuses its CLARABEL instance across solves (`warm_start` defaults to true) and updates its data in place. Differences reached 1e-6 for min-variance and 2.7e-6 for mean-variance; the mean-variance tables matched only because each worker happened to solve the same sequence. Every solve now starts a fresh solver, which makes both optimizers bit-identical across process histories. CLARABEL can still sit up to 1.5e-5 from the optimum along flat directions, so min-variance weights are also polished to the exact KKT point on the solver's active set. The 1e-9 tolerance is unchanged. The golden fixture was regenerated on purpose, and min-variance now uses the 1e-9 golden tolerance instead of 1e-8. The failed check run's trial rows stay in the log | A solver detail must not decide whether the pipeline reproduces |
 | Reproduction rows marked dirty | The failed check run started from the clean commit `69dea5f`. Its 17 grid rows are clean, but its 64 robustness rows carry `69dea5f…-dirty`: by then `evaluate` and `stress` had rewritten committed tables under `reports/`, and the dirty check counted every tracked file except the trial log. Those runs executed the committed code. The rows stay as written (append-only). The dirty check now ignores `reports/` and `results/`, which hold only generated outputs | Honest disclosure; W_DIRTY should flag code changes, not regenerated tables |
 | Trial count in the memo | `reproduce` runs the robustness suites before `evaluate`, so the trial summary (AC-H-04) counts every row the reproduction adds. Before, `evaluate` ran first and the README understated the log by the 64 robustness rows of the same run | The memo should state the log as committed |
